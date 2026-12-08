@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpharetta AI Opportunity Scan | GenAI Cities</title>
+<meta name="description" content="A sample AI opportunity scan for a city government by GenAI Cities: an interactive 3D city model of staff hours AI could save, six scored use cases and a 24-month roadmap.">
+<link rel="canonical" href="https://genaicities.com/samples/alpharetta-ai-scan.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130f);--ink:light-dark(#0c1f1a,#e8f3ee);--muted:light-dark(#4a5f58,#9db5ad);--deep:#00463c;--deep2:#00342d;--lime:#e6f5c8;--coral:#ff6f59;--line:light-dark(#dbe5e1,#1d3530);--panel:light-dark(#f3f8f5,#0d1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+.back{display:inline-block;color:#b9d8cc;font-size:14px;text-decoration:none;margin-bottom:14px}
+.back:hover{color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--deep);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end}
+.top h1{font-size:clamp(32px,4.4vw,52px);text-wrap:balance;color:#fff}
+.lede{color:var(--lime);font-size:17px;max-width:62ch;margin:14px 0 0}
+.who{color:#b9d8cc;font-size:14px;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#1e6a5c;border:1px solid #1e6a5c;border-radius:10px;overflow:hidden}
+.kpi{background:var(--deep2);padding:12px 14px}
+.kpi b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 "Inter Tight",sans-serif;color:#fff;white-space:nowrap}
+.kpi span{font-size:13px;color:#b9d8cc}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:clamp(20px,3vw,36px)}
+.model{position:relative;height:clamp(380px,46vw,520px);border-radius:14px;background:radial-gradient(120% 90% at 50% 20%,#0d6a59 0%,#00342d 70%);overflow:hidden;touch-action:none;cursor:grab}
+.model:active{cursor:grabbing}
+.model canvas{display:block;width:100%;height:100%}
+.tag{position:absolute;transform:translate(-50%,-100%);font:600 13px/1.2 Inter,sans-serif;color:#fff;background:rgba(0,30,25,.82);border:1px solid #2b8a76;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}
+.tag.on{border-color:var(--coral);background:#3a1712}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:#b9d8cc;pointer-events:none}
+.nogl{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;color:var(--lime)}
+.side{background:var(--deep2);border:1px solid #1e6a5c;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.side h3{font-size:22px;color:#fff}
+.side .dept{color:var(--lime);font-size:14px;margin-top:4px}
+.side p{margin:0;color:#d9ece5;font-size:15px}
+.meters{display:grid;gap:8px}
+.m{display:grid;grid-template-columns:88px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:13px;color:#b9d8cc}
+.m i{display:block;height:8px;border-radius:4px;background:#0f4f44;position:relative;overflow:hidden}
+.m i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--c,var(--lime));border-radius:4px}
+.m em{font-style:normal;text-align:right;color:#fff}
+.ctrl{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
+.ctrl label{display:block;font-size:14px;color:#cfe6dd;margin-bottom:6px}
+.ctrl output{color:#fff;font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--coral);background:transparent}
+.result{background:var(--lime);color:var(--deep2);border-radius:10px;padding:10px 14px}
+.result b{font:800 clamp(24px,3vw,34px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.result span{display:block;font-size:13px}
+.note{font-size:13px;color:#b9d8cc;margin:12px 0 0}
+@media(max-width:900px){.top{grid-template-columns:1fr}.stage{grid-template-columns:1fr}.ctrl{grid-template-columns:1fr 1fr}.ctrl .result{grid-column:1/-1}}
+@media(max-width:600px){.ctrl{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <a class="back" href="/samples/">← GenAI Cities sample projects</a>
+  <div class="top">
+   <div>
+    <p class="who">GenAI Cities · Sample deliverable for RFP 27-104, City-Wide AI Assessment and Strategic Roadmap</p>
+    <h1>Six AI pilots could give Alpharetta up to five staff-years back every year</h1>
+    <p class="lede">A first-pass scan of where AI can responsibly save time in city operations, scored on value, feasibility and risk, with a 24-month roadmap. Drag the model to explore; click a tower to inspect a use case.</p>
+   </div>
+   <div class="kpis" aria-label="City context">
+    <div class="kpi"><b>122,000</b><span>daytime population (67,267 residents)</span></div>
+    <div class="kpi"><b>$103.5M</b><span>FY2025 General Fund</span></div>
+    <div class="kpi"><b>473.5</b><span>full-time-equivalent staff</span></div>
+    <div class="kpi"><b id="kH">0</b><span>staff hours a year, at settings below</span></div>
+   </div>
+  </div>
+
+  <div class="stage">
+   <div class="model" id="model" role="img" aria-label="3D city model: six department towers sized by annual staff hours AI could save">
+    <div class="nogl" id="nogl">This browser can't draw the 3D model. The use cases, chart and roadmap below show the same results.</div>
+    <div class="hint">Drag to rotate · click a tower</div>
+   </div>
+   <aside class="side" id="side" aria-live="polite"></aside>
+  </div>
+
+  <div class="ctrl">
+   <div><label for="adopt">Adoption by staff <output id="adoptO">60%</output></label><input id="adopt" type="range" min="20" max="100" step="5" value="60"></div>
+   <div><label for="wage">Loaded hourly cost <output id="wageO">$55</output></label><input id="wage" type="range" min="35" max="95" step="5" value="55"></div>
+   <div class="result"><b id="val">$0</b><span id="fte">0 FTE of capacity a year</span></div>
+  </div>
+  <p class="note">City figures: FY2025 adopted budget. Hours per use case are planning assumptions based on typical mid-size city workloads, to be validated with department data in discovery.</p>
+ </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+h2{font-size:clamp(26px,3vw,36px);text-wrap:balance}
+.sub{color:var(--muted);margin:8px 0 18px;max-width:62ch}
+#mx{min-height:420px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;fill:var(--ink);font:13px Inter,sans-serif}
+.cases{display:grid;gap:10px}
+.case{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);cursor:pointer;transition:border-color .15s}
+.case:hover,.case.on{border-color:var(--deep)}
+.case.on{box-shadow:inset 4px 0 0 var(--coral)}
+.case h3{font-size:18px;display:flex;justify-content:space-between;gap:12px}
+.case h3 span{font:600 15px Inter,sans-serif;color:var(--deep);white-space:nowrap}
+:root[data-theme=dark] .case h3 span{color:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .case h3 span{color:var(--lime)}}
+.case p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips em{font-style:normal;font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Start where value is high and risk is low</h2>
+   <p class="sub">Bubble size is annual hours saved. The resident assistant and permit pre-check lead on value; minutes drafting and invoice processing are the fastest, lowest-risk wins.</p>
+   <div class="fig" id="mx"><svg id="mxs" aria-label="Value versus feasibility chart of six AI use cases"></svg></div>
+  </div>
+  <div>
+   <h2>Six use cases, scored</h2>
+   <p class="sub">Scores run 1 to 5. Risk covers privacy, accuracy and public trust.</p>
+   <div class="cases" id="cases"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.road{background:var(--deep);color:#fff}
+.road .sub{color:var(--lime)}
+.lane{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin:6px 0 18px}
+.lane div{height:34px;border-radius:4px;display:flex;align-items:center;padding:0 8px;font:600 13px Inter,sans-serif;color:var(--deep2);white-space:nowrap;overflow:hidden}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;color:#b9d8cc;border-top:1px solid #1e6a5c;padding-top:6px}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.ph{background:var(--deep2);border:1px solid #1e6a5c;border-radius:12px;padding:16px}
+.ph b{font:700 13px Inter,sans-serif;color:var(--lime)}
+.ph h3{font-size:19px;margin:4px 0 8px;color:#fff}
+.ph ul{margin:0;padding-left:18px;color:#d9ece5;font-size:15px}
+@media(max-width:900px){.phases{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.phases{grid-template-columns:1fr}.lane div{font-size:0}}
+</style>
+<section class="band road">
+ <div class="wrap">
+  <h2>A 24-month roadmap that earns trust before it scales</h2>
+  <p class="sub">Each pilot runs 90 days with a measured baseline, a human reviewer, and a go or no-go decision by the city.</p>
+  <div class="scroll"><div id="gantt"></div></div>
+  <div class="months"><span>Months 1–6</span><span>7–12</span><span>13–18</span><span>19–24</span></div>
+  <div class="phases">
+   <div class="ph"><b>Phase 1 · months 1–3</b><h3>Assess and govern</h3><ul><li>Interviews with every department</li><li>Data and systems inventory</li><li>AI policy, use register, impact assessment template</li></ul></div>
+   <div class="ph"><b>Phase 2 · months 4–9</b><h3>Quick-win pilots</h3><ul><li>Meeting minutes drafts</li><li>Invoice capture and coding</li><li>Staff AI training and guidelines</li></ul></div>
+   <div class="ph"><b>Phase 3 · months 10–18</b><h3>Resident-facing pilots</h3><ul><li>24/7 resident assistant</li><li>Permit submittal pre-check</li><li>Records request triage</li></ul></div>
+   <div class="ph"><b>Phase 4 · months 19–24</b><h3>Scale and measure</h3><ul><li>Traffic and safety analytics</li><li>Benefits dashboard for council</li><li>Year-3 plan and budget</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.gov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.g{border-top:3px solid var(--deep);padding-top:12px}
+.g h3{font-size:19px;margin-bottom:6px}
+.g p{margin:0;color:var(--muted);font-size:15px}
+.cta{margin-top:clamp(24px,3vw,40px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.cta h3{font-size:clamp(22px,2.4vw,28px)}
+.cta p{margin:6px 0 0;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--deep);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn:focus-visible,.case:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+footer{color:var(--muted);font-size:13px;padding-top:0}
+@media(max-width:760px){.gov{grid-template-columns:1fr}.cta{grid-template-columns:1fr}}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2>Responsible by design</h2>
+  <div class="gov">
+   <div class="g"><h3>Human in the loop</h3><p>Every pilot keeps a staff reviewer for anything sent to residents or used in a decision.</p></div>
+   <div class="g"><h3>Impact assessed first</h3><p>An algorithmic impact assessment before launch, in line with Georgia's guidance on buying AI, covering bias, privacy and security.</p></div>
+   <div class="g"><h3>Measured in hours and trust</h3><p>Baselines before each pilot; results reported to council as hours saved, accuracy and resident satisfaction.</p></div>
+  </div>
+  <div class="cta">
+   <div><h3>Built by GenAI Cities</h3><p>Data scientists, data engineers, BI engineers and transportation modelers, led by Seyed Mahmoudifard, PhD. This page is a sample of how we present an AI assessment.</p></div>
+   <a class="btn" href="mailto:info@genaicities.com">Email info@genaicities.com</a>
+  </div>
+ </div>
+</section>
+<footer class="band"><div class="wrap"><a href="/samples/">More sample projects</a> · info@genaicities.com · Sample work product. Use cases, scores and hour estimates are illustrative planning assumptions, not city data or commitments. City context from the City of Alpharetta FY2025 budget.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const U=[
+ {id:'res',name:'24/7 resident assistant',dept:'Communications and all front desks',h:3100,v:5,f:3,r:3,c:'#4fc1a6',desc:'A multilingual web and text assistant that answers common questions (trash days, permits, park bookings) from city pages, and hands off to staff.',data:'Website content, FAQ, call logs'},
+ {id:'per',name:'Permit submittal pre-check',dept:'Community Development',h:2600,v:5,f:3,r:2,c:'#9be37a',desc:'Checks building and site submittals for missing sheets, signatures and code items before a reviewer opens them, cutting resubmittal cycles.',data:'Permit system records, checklists'},
+ {id:'rec',name:'Records request triage',dept:'City Clerk, Police, Legal',h:1500,v:4,f:3,r:4,c:'#ffb86b',desc:'Sorts open-records requests, finds responsive documents and suggests redactions for staff to approve.',data:'Request log, document stores'},
+ {id:'inv',name:'Invoice capture and coding',dept:'Finance',h:1400,v:3,f:5,r:1,c:'#e6f5c8',desc:'Reads vendor invoices, matches them to purchase orders and proposes account codes for approval.',data:'AP system, purchase orders'},
+ {id:'tra',name:'Traffic and safety analytics',dept:'Public Works and Police',h:1200,v:4,f:4,r:2,c:'#6fb7ff',desc:'Combines crash reports, signal data and counts to rank high-risk corridors and test fixes before construction.',data:'Crash reports, signal and count data'},
+ {id:'min',name:'Meeting minutes drafts',dept:'City Clerk',h:900,v:3,f:5,r:1,c:'#c9b6ff',desc:'Drafts minutes and agenda summaries from meeting recordings for the clerk to edit and certify.',data:'Meeting video and audio, agendas'}
+];
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+let sel='res';
+const adopt=$('#adopt'),wage=$('#wage');
+const hours=u=>u.h*adopt.value/100;
+
+function side(){
+ const u=U.find(x=>x.id===sel);
+ const bar=(l,n,c)=>`<div class="m">${l}<i style="--w:${n*20}%;--c:${c}"></i><em>${n}</em></div>`;
+ $('#side').innerHTML=`<div><h3>${u.name}</h3><div class="dept">${u.dept}</div></div><p>${u.desc}</p>
+ <div class="meters">${bar('Value',u.v,'#e6f5c8')}${bar('Feasibility',u.f,'#9be37a')}${bar('Risk',u.r,'#ff6f59')}</div>
+ <p><b style="color:#fff;font:800 26px 'Inter Tight',sans-serif">${fmt(hours(u))}</b> hours a year<br><span style="font-size:13px;color:#b9d8cc">Data needed: ${u.data}</span></p>`;
+}
+function cards(){
+ $('#cases').innerHTML=U.map(u=>`<div class="case${u.id===sel?' on':''}" tabindex="0" data-id="${u.id}"><h3>${u.name}<span>${fmt(hours(u))} h</span></h3><p>${u.desc}</p><div class="chips"><em>Value ${u.v}</em><em>Feasibility ${u.f}</em><em>Risk ${u.r}</em><em>${u.dept}</em></div></div>`).join('');
+}
+function totals(){
+ const t=U.reduce((a,u)=>a+hours(u),0);
+ $('#kH').textContent=fmt(t);
+ $('#val').textContent='$'+fmt(t*wage.value);
+ $('#fte').textContent=(t/2080).toFixed(1)+' FTE of capacity a year';
+ $('#adoptO').textContent=adopt.value+'%';$('#wageO').textContent='$'+wage.value;
+}
+function pick(id){sel=id;side();cards();drawMx();if(window.__hl)window.__hl();}
+$('#cases').addEventListener('click',e=>{const c=e.target.closest('.case');if(c)pick(c.dataset.id)});
+$('#cases').addEventListener('keydown',e=>{const c=e.target.closest('.case');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(c.dataset.id)}});
+
+const s=$('#mxs');
+function drawMx(){
+ const W=s.clientWidth,H=s.clientHeight,m={l:46,r:20,t:20,b:44};
+ const x=v=>m.l+(v-1)/4*(W-m.l-m.r),y=v=>H-m.b-(v-1)/4*(H-m.t-m.b);
+ const max=Math.max(...U.map(u=>u.h));
+ let g=`<rect x="${x(3)}" y="${y(5)}" width="${x(5)-x(3)}" height="${y(3)-y(5)}" fill="#00463c" opacity=".08"/>`;
+ g+=`<text x="${x(5)-6}" y="${y(5)+18}" text-anchor="end" style="font-weight:600">Do first</text>`;
+ for(let i=1;i<=5;i++){g+=`<line x1="${x(i)}" x2="${x(i)}" y1="${m.t}" y2="${H-m.b}" stroke="currentColor" opacity=".1"/><line x1="${m.l}" x2="${W-m.r}" y1="${y(i)}" y2="${y(i)}" stroke="currentColor" opacity=".1"/>`;
+  g+=`<text x="${x(i)}" y="${H-m.b+18}" text-anchor="middle">${i}</text><text x="${m.l-10}" y="${y(i)+4}" text-anchor="end">${i}</text>`;}
+ g+=`<text x="${(W+m.l)/2}" y="${H-6}" text-anchor="middle">Feasibility →</text><text transform="translate(14 ${(H-m.b+m.t)/2}) rotate(-90)" text-anchor="middle">Value →</text>`;
+ const jit={res:[-.12,.1],per:[.14,-.12],rec:[0,0],inv:[-.1,.12],tra:[0,0],min:[.12,-.14]};
+ U.forEach(u=>{const cx=x(u.f+jit[u.id][0]),cy=y(u.v+jit[u.id][1]),r=10+28*Math.sqrt(u.h/max)*(W<520?.7:1);
+  g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${u.c}" fill-opacity=".85" stroke="${u.id===sel?'#ff6f59':'#00463c'}" stroke-width="${u.id===sel?3:1}" style="cursor:pointer" data-id="${u.id}"><title>${u.name}</title></circle>`;
+  const lx=cx+r+6>W-110?cx-r-6:cx+r+6;g+=`<text x="${lx}" y="${cy+4}" text-anchor="${lx<cx?'end':'start'}" style="pointer-events:none">${W<520?u.name.split(' ')[0]:u.name}</text>`;});
+ s.innerHTML=g;
+}
+s.addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.id;if(id)pick(id)});
+const roMx=new ResizeObserver(drawMx);roMx.observe(s);
+
+const G=[['Assess and govern',0,3,'#e6f5c8'],['Minutes + invoices pilots',3,9,'#c9b6ff'],['Resident assistant',9,18,'#4fc1a6'],['Permit pre-check',10,18,'#9be37a'],['Records triage',12,18,'#ffb86b'],['Traffic analytics',18,24,'#6fb7ff'],['Benefits dashboard',18,24,'#e6f5c8']];
+$('#gantt').innerHTML=G.map(([n,a,b,c])=>`<div class="lane"><div style="grid-column:${a+1}/${b+1};background:${c}" title="${n}">${n}</div></div>`).join('');
+
+function upd(){totals();side();cards();if(window.__grow)window.__grow();}
+adopt.addEventListener('input',upd);wage.addEventListener('input',upd);
+upd();drawMx();
+
+const box=$('#model');
+let ok=!!window.THREE;
+try{if(ok){const c=document.createElement('canvas');ok=!!(c.getContext('webgl')||c.getContext('experimental-webgl'));}}catch(e){ok=false}
+if(!ok){$('#nogl').style.display='grid';}
+else{
+ const T=THREE,scene=new T.Scene();scene.fog=new T.Fog(0x00342d,28,62);
+ const cam=new T.PerspectiveCamera(38,1,.1,200);
+ const ren=new T.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;
+ box.prepend(ren.domElement);
+ scene.add(new T.HemisphereLight(0xe6f5c8,0x00342d,.75));
+ const sun=new T.DirectionalLight(0xffffff,.9);sun.position.set(12,20,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+ Object.assign(sun.shadow.camera,{left:-20,right:20,top:20,bottom:-20});scene.add(sun);
+ const ground=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshStandardMaterial({color:0x0a4a3f,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ const grid=new T.GridHelper(60,30,0x2b8a76,0x145c4f);grid.position.y=.01;scene.add(grid);
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const fill=new T.MeshStandardMaterial({color:0x125a4d,roughness:.9});
+ for(let i=0;i<70;i++){const w=.6+rnd()*1.2,h=.3+rnd()*1.6,b=new T.Mesh(new T.BoxGeometry(w,h,w),fill);
+  let px,pz;do{px=(rnd()-.5)*34;pz=(rnd()-.5)*34}while(Math.abs(px)<9&&Math.abs(pz)<7);b.position.set(px,h/2,pz);b.castShadow=b.receiveShadow=true;scene.add(b);}
+ const pos=[[-6,-3],[0,-3.5],[6,-3],[-6,3.5],[0,3.5],[6,3.5]];
+ const towers=U.map((u,i)=>{const mat=new T.MeshStandardMaterial({color:u.c,roughness:.45,metalness:.1,emissive:new T.Color(u.c),emissiveIntensity:.08});
+  const m=new T.Mesh(new T.BoxGeometry(2.4,1,2.4),mat);m.position.set(pos[i][0],.5,pos[i][1]);m.castShadow=true;m.userData=u;scene.add(m);
+  const base=new T.Mesh(new T.CylinderGeometry(2.1,2.1,.08,40),new T.MeshBasicMaterial({color:0xff6f59,transparent:true,opacity:0}));base.position.set(pos[i][0],.05,pos[i][1]);scene.add(base);
+  const tag=document.createElement('div');tag.className='tag';box.appendChild(tag);
+  return {m,u,base,tag,cur:.1};});
+ const maxH=Math.max(...U.map(u=>u.h));
+ const target=t=>1+11*hours(t.u)/maxH;
+ window.__grow=()=>{};
+ window.__hl=()=>towers.forEach(t=>{const on=t.u.id===sel;t.base.material.opacity=on?.9:0;t.m.material.emissiveIntensity=on?.35:.08;t.tag.classList.toggle('on',on)});
+ window.__hl();
+ let yaw=.65,pitch=.55,dist=34,drag=null,moved=0;
+ const place=()=>{cam.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(0,3,0)};
+ box.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=0;box.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);yaw-=dx*.008;pitch=Math.max(.2,Math.min(1.25,pitch+dy*.006));drag=[e.clientX,e.clientY]});
+ const ray=new T.Raycaster(),pt=new T.Vector2();
+ box.addEventListener('pointerup',e=>{drag=null;if(moved>6)return;const r=box.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(pt,cam);const hit=ray.intersectObjects(towers.map(t=>t.m))[0];if(hit)pick(hit.object.userData.id)});
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;dist=w<520?44:34;cam.updateProjectionMatrix()};
+ const roM=new ResizeObserver(size);roM.observe(box);size();
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const v=new T.Vector3();
+ const loop=()=>{
+  if(!drag&&!still)yaw+=.0016;place();
+  towers.forEach(t=>{const tg=target(t);t.cur+=(tg-t.cur)*(still?1:.08);t.m.scale.y=t.cur;t.m.position.y=t.cur/2;
+   v.set(t.m.position.x,t.cur+.4,t.m.position.z).project(cam);
+   t.tag.style.left=((v.x+1)/2*box.clientWidth)+'px';t.tag.style.top=((1-v.y)/2*box.clientHeight)+'px';
+   t.tag.textContent=(box.clientWidth<520?t.u.name.split(' ')[0]:t.u.name)+' · '+fmt(hours(t.u))+' h';});
+  ren.render(scene,cam);requestAnimationFrame(loop);};
+ loop();
+}
+}
+</script>
+</body>
+</html>
