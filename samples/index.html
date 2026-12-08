@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample Projects | GenAI Cities</title>
+<meta name="description" content="Sample AI, data science and transportation safety projects by GenAI Cities: a city AI opportunity scan and a pedestrian crash analysis.">
+<link rel="canonical" href="https://genaicities.com/samples/">
+<meta name="theme-color" content="#070B1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F5FF;--surface:#FFFFFF;--ink:#0E1330;--muted:#454D6E;--rule:#DAD8F0;--c1:#0891B2;--c2:#7C3AED;--c3:#D97706;--c4:#DB2777;--head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#070B1A;--surface:#111733;--ink:#F1F3FF;--muted:#AEB6D6;--rule:#262E55;--c1:#22D3EE;--c2:#A78BFA;--c3:#FBBF24;--c4:#FF5C9A;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;flex-wrap:wrap;gap:10px}
+.logo{font:800 22px/1 var(--head);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c4),var(--c3),var(--c1))}
+header nav a{margin-left:22px;text-decoration:none;font-weight:500;color:var(--muted)}
+.top{color:#fff;border-radius:28px;padding:clamp(32px,6vw,64px);background:radial-gradient(60% 70% at 88% 0%,#6D28D9bb,transparent),radial-gradient(50% 60% at 0% 100%,#0891B2aa,transparent),#070B1A}
+h1{font:800 clamp(34px,5.4vw,60px)/1.05 var(--head);letter-spacing:-.03em;margin:0 0 14px;max-width:18ch}
+.top p{color:#C7CDEB;max-width:58ch;margin:0}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin:40px 0}
+.proj{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--rule);border-radius:22px;overflow:hidden;transition:transform .2s}
+.proj:hover{transform:translateY(-4px)}
+.art{height:200px;position:relative}
+.proj .t{padding:22px}
+.proj h2{font:800 26px/1.15 var(--head);margin:0 0 8px}
+.proj p{margin:0 0 12px;color:var(--muted);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;border:1px solid var(--rule);border-radius:999px;padding:3px 12px}
+.go{display:inline-block;margin-top:14px;font-weight:500;color:var(--c2)}
+.cta{border-radius:28px;padding:clamp(28px,5vw,48px);color:#fff;background:radial-gradient(60% 90% at 100% 0%,#BE185Dcc,transparent),radial-gradient(60% 90% at 0% 100%,#0891B2cc,transparent),#1E1B4B}
+.cta h2{font:800 clamp(26px,3.6vw,38px)/1.1 var(--head);margin:0 0 10px}
+.cta p{color:#D6DAF5;margin:0 0 20px;max-width:52ch}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#22D3EE,#A78BFA);color:#070B1A}
+footer{padding:36px 0 44px;color:var(--muted);font-size:15px}
+@media (max-width:560px){header nav a{margin-left:14px}}
+@media (prefers-reduced-motion:reduce){.proj{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="/"><i></i>GenAI Cities</a>
+  <nav aria-label="Main"><a href="/#services">Services</a><a href="/samples/">Sample projects</a><a href="/#contact">Contact</a></nav>
+</header>
+<main>
+  <div class="top">
+    <h1>Sample projects</h1>
+    <p>How we turn public data into decisions for cities and engineering firms. Each sample is built from open data and shows the format of a real deliverable.</p>
+  </div>
+  <div class="list">
+    <a class="proj" href="/samples/alpharetta-ai-scan.html">
+      <div class="art" style="background:radial-gradient(120% 90% at 50% 20%,#0d6a59,#00342d 70%)">
+        <svg viewBox="0 0 420 200" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g fill="#125a4d"><rect x="20" y="150" width="30" height="40"/><rect x="380" y="140" width="26" height="50"/><rect x="60" y="160" width="22" height="30"/><rect x="340" y="160" width="24" height="30"/></g>
+          <rect x="95" y="70" width="38" height="120" fill="#4fc1a6"/><rect x="143" y="90" width="38" height="100" fill="#9be37a"/><rect x="191" y="125" width="38" height="65" fill="#ffb86b"/><rect x="239" y="128" width="38" height="62" fill="#e6f5c8"/><rect x="287" y="135" width="38" height="55" fill="#6fb7ff"/>
+          <rect x="0" y="188" width="420" height="12" fill="#0a4a3f"/>
+        </svg>
+      </div>
+      <div class="t">
+        <h2>City AI opportunity scan</h2>
+        <p>An interactive 3D city model of where AI can save staff hours, with six scored use cases, live adoption and cost sliders, and a 24-month roadmap.</p>
+        <div class="chips"><span>AI strategy</span><span>Local government</span><span>3D, interactive</span></div>
+        <span class="go">Open the scan →</span>
+      </div>
+    </a>
+    <a class="proj" href="/samples/chicago-pedestrian-safety.html">
+      <div class="art" style="background:#0E1330">
+        <svg viewBox="0 0 420 200" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g fill="#2a6fdb"><rect x="40" y="130" width="24" height="40"/><rect x="72" y="160" width="24" height="10"/><rect x="104" y="80" width="24" height="90"/><rect x="136" y="120" width="24" height="50"/><rect x="168" y="150" width="24" height="20"/><rect x="200" y="120" width="24" height="50"/><rect x="232" y="130" width="24" height="40"/><rect x="264" y="160" width="24" height="10"/></g>
+          <rect x="296" y="80" width="24" height="90" fill="#FF5C9A"/><rect x="328" y="92" width="24" height="78" fill="#FF5C9A"/>
+          <line x1="30" y1="172" x2="370" y2="172" stroke="#AEB6D6" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="t">
+        <h2>Pedestrian crash analysis</h2>
+        <p>Trend, patterns and a systemic screen of similar high-risk corridors around Western Ave &amp; Madison St in Chicago, from the City's open crash data.</p>
+        <div class="chips"><span>Traffic safety</span><span>Crash data</span><span>Vision Zero</span></div>
+        <span class="go">Read the analysis →</span>
+      </div>
+    </a>
+  </div>
+  <section class="cta">
+    <h2>Want a sample built on your data?</h2>
+    <p>Tell us your city, corridor or question. We'll send a short analysis like these, free, so you can judge our work.</p>
+    <a class="btn" href="mailto:info@genaicities.com">Email info@genaicities.com</a>
+  </section>
+</main>
+<footer>© 2026 GenAI Cities. Samples use public data and illustrative assumptions; they are not client work.</footer>
+</div>
+</body>
+</html>
