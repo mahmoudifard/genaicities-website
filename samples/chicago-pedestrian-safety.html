@@ -1,126 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedestrian Crash Analysis: Western Ave &amp; Madison St | GenAI Cities</title>
-<meta name="description" content="Sample pedestrian crash analysis by GenAI Cities: crash trend, patterns and a systemic screen of high-risk Chicago corridors, from public crash data.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedestrian Crash Analysis: Western Ave & Madison St | GenAI Cities</title><meta name="description" content="Sample pedestrian safety analysis by GenAI Cities: crash trend at Western Ave &amp; Madison St, Chicago, a 3D view of citywide traffic deaths by day and hour, similar corridors and a countermeasure calculator.">
 <link rel="canonical" href="https://genaicities.com/samples/chicago-pedestrian-safety.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F6F5FF;--surface:#FFFFFF;--ink:#0E1330;--muted:#454D6E;--rule:#DAD8F0;--bar:#2a6fdb;--hot:#DB2777;--c1:#0891B2;--c2:#7C3AED;--c3:#D97706;--c4:#DB2777;--head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#070B1A;--surface:#111733;--ink:#F1F3FF;--muted:#AEB6D6;--rule:#262E55;--bar:#5b9bff;--hot:#FF5C9A;--c1:#22D3EE;--c2:#A78BFA;--c3:#FBBF24;--c4:#FF5C9A;color-scheme:dark}}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;flex-wrap:wrap;gap:10px}
-.logo{font:800 22px/1 var(--head);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c4),var(--c3),var(--c1))}
-header nav a{margin-left:20px;text-decoration:none;font-weight:500;color:var(--muted)}
-h1{font:800 clamp(30px,4.8vw,50px)/1.06 var(--head);letter-spacing:-.025em;margin:10px 0 12px;max-width:22ch}
-h2{font:800 clamp(22px,3vw,30px)/1.15 var(--head);margin:44px 0 12px}
-.by{color:var(--muted);font-size:15px;margin:0 0 20px}
-.lede{font-size:19px;max-width:64ch}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:26px 0}
-.k{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
-.k b{display:block;font:800 30px/1.1 var(--head)}
-.k span{font-size:14px;color:var(--muted)}
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
-.panel{background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:18px}
-.panel h3{font:600 16px/1.3 var(--body);margin:0 0 14px}
-.cols{display:flex;align-items:flex-end;gap:6px;height:190px;border-bottom:1px solid var(--rule)}
-.cols div{flex:1;background:var(--bar);border-radius:4px 4px 0 0;position:relative;min-width:0}
-.cols div.hot{background:var(--hot)}
-.cols div span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:13px}
-.yrs{display:flex;gap:6px;font-size:12px;color:var(--muted);margin-top:6px}
-.yrs span{flex:1;text-align:center}
-.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:15px;margin:7px 0}
-.row i{display:block;height:14px;border-radius:4px;background:var(--bar)}
-.row i.hot{background:var(--hot)}
-.row em{font-style:normal;text-align:right}
-ul{padding-left:20px;max-width:70ch}
-li{margin:6px 0}
-.note{font-size:14px;color:var(--muted);max-width:80ch}
-.cta{margin:48px 0 0;border-radius:24px;padding:clamp(26px,5vw,44px);color:#fff;background:radial-gradient(60% 90% at 100% 0%,#BE185Dcc,transparent),radial-gradient(60% 90% at 0% 100%,#0891B2cc,transparent),#1E1B4B}
-.cta h2{margin:0 0 10px}
-.cta p{color:#D6DAF5;margin:0 0 18px;max-width:54ch}
-.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#22D3EE,#A78BFA);color:#070B1A}
-footer{padding:32px 0 44px;color:var(--muted);font-size:14px}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <a class="logo" href="/"><i></i>GenAI Cities</a>
-  <nav aria-label="Main"><a href="/#services">Services</a><a href="/samples/">Sample projects</a><a href="/#contact">Contact</a></nav>
-</header>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/samples/s.css"><script src="/samples/viz.js"></script></head><body>
+<header class="band hero"><div class="w">
+<div class="nav"><a class="lg" href="/"><i></i>GenAI Cities</a><a class="bk" href="/samples/">← All sample projects</a></div>
+<div class="top"><div><p class="eb">GenAI Cities · Pedestrian safety study · Chicago, IL</p><h1>Pedestrian crashes at Western Ave &amp; Madison St roughly doubled in 2025–26</h1><p class="lede">Two pedestrians were killed on the same block at this intersection in 20 months. We analyzed nine years of crash records within 100 m, compared it with the city's deadliest corridors and tested which proven countermeasures could cut the risk.</p></div>
+<div class="kpis"><div class="kpi"><b data-count="41" data-dec="0" data-pre="" data-suf="">41</b><span>pedestrian crashes within 100 m, 2017–2026</span></div><div class="kpi"><b data-count="11" data-dec="0" data-pre="" data-suf="">11</b><span>killed or seriously injured</span></div><div class="kpi"><b data-count="52" data-dec="0" data-pre="" data-suf="%">52%</b><span>of known causes: driver failed to yield</span></div><div class="kpi"><b data-count="20" data-dec="0" data-pre="" data-suf="%">20%</b><span>of Chicago pedestrian deaths since 2025 on Ashland and Western</span></div></div></div>
+<div class="stage"><div class="model" id="m3d" role="img" aria-label="3D bar chart of Chicago traffic fatalities by day and hour"><div class="mlab">Chicago traffic deaths by day and hour, 2019–2026</div><div class="hint">Drag to rotate · hover or tap a bar</div></div><aside class="side" id="side" aria-live="polite"></aside></div>
+<div style="margin-top:16px"><p class="eb" style="margin:0 0 8px">Pick countermeasures to test (FHWA Proven Safety Countermeasures, typical crash reductions)</p><div class="chips" id="cms"></div></div>
+<div class="ctrl"><div class="res" style="background:#111a4a;color:#fff"><b id="cmR">0%</b><span>combined reduction (applied multiplicatively)</span></div><div class="res" style="background:#111a4a;color:#fff"><b id="cmA">0</b><span>pedestrian crashes at this site avoided per year</span></div><div class="res"><b id="cmT">0</b><span>avoided over 10 years</span></div></div>
+<p class="note">Planning estimate only. Reductions are typical values from FHWA's Proven Safety Countermeasures and apply to specific crash types; the engineer of record decides what fits. Baseline: 7.5 pedestrian crashes a year (2025–26 average).</p>
+</div></header>
 <main>
-  <p class="by">Sample analysis · December 2026 · Prepared by Seyed Mahmoudifard, PhD</p>
-  <h1>Pedestrian crashes at Western Ave &amp; Madison St roughly doubled in 2025–26</h1>
-  <p class="lede">Two pedestrians were killed on the same block at this Chicago intersection in 20 months (February 2025 and October 2026, per CDOT's Vision Zero fatality list). This sample shows the crash-pattern and systemic analysis we provide for each safety study.</p>
-
-  <div class="kpis">
-    <div class="k"><b>41</b><span>pedestrian crashes within 100 m, Sept 2017 – Nov 2026</span></div>
-    <div class="k"><b>11</b><span>killed or seriously injured</span></div>
-    <div class="k"><b>52%</b><span>of crashes with a known cause: driver failed to yield</span></div>
-    <div class="k"><b>20%</b><span>of Chicago pedestrian deaths since 2025 on Ashland and Western</span></div>
-  </div>
-
-  <div class="charts">
-    <div class="panel">
-      <h3>Pedestrian crashes per year within 100 m (2026 = Jan–Nov)</h3>
-      <div class="cols" role="img" aria-label="Crashes per year: 2017 3, 2018 1, 2019 8, 2020 4, 2021 2, 2022 4, 2023 3, 2024 1, 2025 8, 2026 7">
-        <div style="height:37%"><span>3</span></div><div style="height:12%"><span>1</span></div><div style="height:100%"><span>8</span></div><div style="height:50%"><span>4</span></div><div style="height:25%"><span>2</span></div><div style="height:50%"><span>4</span></div><div style="height:37%"><span>3</span></div><div style="height:12%"><span>1</span></div><div class="hot" style="height:100%"><span>8</span></div><div class="hot" style="height:87%"><span>7</span></div>
-      </div>
-      <div class="yrs"><span>'17</span><span>'18</span><span>'19</span><span>'20</span><span>'21</span><span>'22</span><span>'23</span><span>'24</span><span>'25</span><span>'26</span></div>
-    </div>
-    <div class="panel">
-      <h3>Pedestrian deaths by street, Chicago (Jan 2025 – Oct 2026, n = 59)</h3>
-      <div class="row">Ashland Ave<i class="hot" style="width:100%"></i><em>7</em></div>
-      <div class="row">Western Ave<i class="hot" style="width:71%"></i><em>5</em></div>
-      <div class="row">Lake Shore Dr<i style="width:29%"></i><em>2</em></div>
-      <div class="row">Pulaski Rd<i style="width:29%"></i><em>2</em></div>
-      <div class="row">Belmont Ave<i style="width:29%"></i><em>2</em></div>
-      <div class="row">Central Ave<i style="width:29%"></i><em>2</em></div>
-      <div class="row">26th St<i style="width:29%"></i><em>2</em></div>
-      <div class="row">95th St<i style="width:29%"></i><em>2</em></div>
-    </div>
-  </div>
-
-  <h2>What the crash records show at the site</h2>
-  <ul>
-    <li><b>The trend is getting worse.</b> 15 crashes in 2025–2026 against about 3.7 a year in 2019–2024; 6 of the 11 serious crashes happened since 2024.</li>
-    <li><b>It's a daytime problem.</b> 31 of 41 crashes were in daylight and 14 between 3 and 7 pm, pointing to peak-hour conflicts with turning traffic and crossing demand.</li>
-    <li><b>Failure to yield leads.</b> 13 of the 25 crashes with a recorded cause.</li>
-    <li><b>Crossings outside the signal.</b> 15 of 41 crashes were recorded with no traffic control, at midblock or driveways.</li>
-  </ul>
-
-  <h2>Similar high-risk corridors to screen next</h2>
-  <ul>
-    <li><b>S Ashland Ave, 66th–87th St:</b> 4 deaths in about 2.6 miles (Apr 2025 – Jun 2026), 3 in crosswalks; high speed or red-light running noted in 3.</li>
-    <li><b>S Western Ave, 51st–71st St:</b> 3 deaths (May 2025 – Jul 2026), all pedestrians struck in the roadway outside a crosswalk.</li>
-    <li>Citywide, 38 of 59 deaths (64%) happened between 6 pm and 6 am, unlike this daytime site, so countermeasures must fit each location.</li>
-  </ul>
-
-  <h2>Countermeasures for the engineer of record to evaluate</h2>
-  <ul>
-    <li>Leading pedestrian intervals and turn restrictions at the Western/Madison signal.</li>
-    <li>Midblock crossing treatments or access management where uncontrolled crashes cluster.</li>
-    <li>Speed management and red-light enforcement on the S Ashland segment.</li>
-  </ul>
-
-  <p class="note">Data: City of Chicago Data Portal, "Traffic Crashes – Crashes" and "Vision Zero Chicago Traffic Fatalities", retrieved December 8, 2026; site radius 100 m. Cause shares use only crashes with a recorded cause. Records are preliminary. This is a demonstration analysis, not an engineering study; recommendations and sealing remain with the engineer of record.</p>
-
-  <section class="cta">
-    <h2>Need this analysis for your corridor?</h2>
-    <p>We deliver crash pattern and correlation analysis, systemic screening and publication-ready charts to engineering firms and agencies, at a fixed fee per study.</p>
-    <a class="btn" href="mailto:info@genaicities.com">Email info@genaicities.com</a>
-  </section>
-</main>
-<footer>© 2026 GenAI Cities · <a href="/samples/">More sample projects</a></footer>
-</div>
-</body>
-</html>
+<section class="band"><div class="w"><h2>What happened at the site</h2><p class="sub2">Crashes jumped from about 3.7 a year in 2019–2024 to 15 in 2025–26. Unlike the citywide pattern, this site's crashes happen mostly in daylight.</p><div class="grid"><div class="card"><h3>Pedestrian crashes per year within 100 m</h3><p class="s">2026 = January–November (lighter).</p><div class="fig" id="yr" style="min-height:260px"></div></div><div class="card"><h3>Crash conditions at the site</h3><p class="s">Share of the 41 crashes (causes: share of 25 with a recorded cause).</p><div class="fig" id="site" style="min-height:260px"></div></div></div></div></section><section class="band"><div class="w"><h2>The citywide picture</h2><p class="sub2">Chicago traffic deaths peak late at night and on weekends, and two corridors, Ashland and Western, account for a fifth of pedestrian deaths.</p><div class="grid"><div class="card"><h3>Chicago traffic deaths by day and hour, 2019–2026</h3><p class="s">Hover any cell.</p><div class="fig" id="heat" style="min-height:200px"></div></div><div class="card"><h3>Pedestrian deaths by street, Jan 2025 – Oct 2026</h3><p class="s">59 pedestrian deaths citywide.</p><div class="fig" id="streets" style="min-height:330px"></div></div></div></div></section><section class="band"><div class="w"><h2>Similar corridors to screen next</h2><p class="sub2">A systemic screen flags stretches with the same risk factors, before the next crash.</p><div class="grid"><div class="card"><h3>Corridor segments with repeat pedestrian deaths</h3><p class="s">Deaths, April 2025 – July 2026.</p><div class="fig" id="cor" style="min-height:160px"></div></div><div class="card"><h3>Citywide pedestrian deaths by time of day</h3><p class="s">59 deaths, Jan 2025 – Oct 2026.</p><div class="fig" id="night" style="min-height:230px"></div></div></div></div></section>
+<section class="band"><div class="w"><h2>What the data says</h2><div class="find"><div><h3>Getting worse, fast</h3><p>15 pedestrian crashes in 2025–26 versus about 3.7 a year before; 6 of the 11 serious crashes since 2024.</p></div><div><h3>A daytime, failure-to-yield site</h3><p>31 of 41 crashes in daylight; 13 of 25 known causes were failure to yield, pointing to turning conflicts. Leading pedestrian intervals and turn restrictions fit.</p></div><div><h3>Crossings outside the signal</h3><p>15 of 41 crashes had no traffic control, so midblock and driveway treatments matter too.</p></div><div><h3>Two corridors, a fifth of deaths</h3><p>Ashland (7) and Western (5) had 12 of Chicago's 59 pedestrian deaths since 2025; S Ashland 66th–87th alone had 4.</p></div></div></div></section>
+<section class="band road"><div class="w"><h2>From crash records to a funded safety study</h2><p class="sub2">The same method scales from one intersection to a citywide plan or IDOT's new pedestrian-fatality studies.</p><div class="phases"><div class="ph"><b>Month 1</b><h3>Data and baseline</h3><ul><li>Clean crash, volume and road data</li><li>Baseline and targets</li><li>Data-quality fix list</li></ul></div><div class="ph"><b>Months 2–3</b><h3>Screening</h3><ul><li>High Injury Network</li><li>Time-of-day risk profiles</li><li>Corridor and intersection ranking</li></ul></div><div class="ph"><b>Months 4–5</b><h3>Countermeasures</h3><ul><li>Options sized to crash patterns</li><li>Benefit–cost ranking</li><li>Engineer-of-record review</li></ul></div><div class="ph"><b>Month 6</b><h3>Dashboard and tracking</h3><ul><li>Public safety dashboard</li><li>Before/after evaluation</li><li>Annual report template</li></ul></div></div></div></section>
+<section class="band"><div class="w">
+<div class="cta"><div><h3>Need this analysis for your corridor?</h3><p>We deliver crash pattern analysis, systemic screening and publication-ready charts to engineering firms and agencies, at a fixed fee per study.</p></div><a class="btn" href="mailto:info@genaicities.com">Email info@genaicities.com</a></div>
+<p class="src">Data: City of Chicago Data Portal, "Traffic Crashes – Crashes" (85ca-t3if) and "Vision Zero Chicago Traffic Fatalities" (gzaz-isa6), retrieved December 8, 2026; site radius 100 m. Cause shares use crashes with a recorded cause. Countermeasure reductions: FHWA Proven Safety Countermeasures. Records are preliminary.</p>
+<footer><a href="/samples/">More sample projects</a> · © 2026 GenAI Cities · Demonstration analysis built from public data; not client work or an engineering study.</footer>
+</div></section></main>
+<script>
+const D={"m":[[6,12,7,4,3,4,2,4,0,1,2,5,5,6,3,4,6,1,6,13,5,4,5,5],[6,3,6,5,1,7,1,1,6,2,4,4,3,4,7,5,2,2,5,7,10,4,6,4],[7,8,5,5,6,5,5,5,4,3,1,4,6,6,3,4,5,14,5,12,10,15,5,13],[5,3,6,9,3,6,4,3,3,4,4,3,9,5,3,7,5,1,12,9,9,5,14,14],[4,3,7,3,3,4,2,1,4,4,5,6,8,6,4,5,10,7,6,8,7,11,8,10],[11,12,13,20,6,2,2,3,3,5,2,6,10,3,4,8,6,6,4,8,8,12,13,21],[17,25,30,21,18,10,5,1,7,3,2,9,4,4,3,7,6,4,6,12,6,12,9,12]],"cm":[["Leading pedestrian interval",13,"Reduces pedestrian-vehicle crashes at signals"],["Pedestrian refuge island",56,"Pedestrian crashes at uncontrolled crossings"],["Rectangular rapid flashing beacon",47,"Pedestrian crashes at uncontrolled crossings"],["Road diet",19,"Total crashes, urban roads (19–47%)"],["Better lighting",42,"Nighttime pedestrian injury crashes"],["Mobile speed cameras",20,"Fatal and injury crashes on urban arterials"]],"ys":[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"yv":[3,1,8,4,2,4,3,1,8,7],"st":[["Ashland Ave",7,1],["Western Ave",5,1],["Lake Shore Dr",2],["Pulaski Rd",2],["Belmont Ave",2],["Central Ave",2],["26th St",2],["95th St",2]],"cor":[["S Ashland Ave, 66th–87th St",4,1],["S Western Ave, 51st–71st St",3,1]]};
+const DOWS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],FULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],HRS=[...Array(24)].map((_,h)=>(h%12||12)+(h<12?'a':'p'));
+function dow3d(m,unit,period,extra){const tot=m.flat().reduce((a,b)=>a+b,0),fl=m.flat().slice().sort((a,b)=>b-a),side=document.getElementById('side');
+ function show(r,c){const v=m[r][c],rank=fl.indexOf(v)+1,hr=m.reduce((a,row)=>a+row[c],0),dy=m[r].reduce((a,b)=>a+b,0);
+  side.innerHTML=`<div><h3>${FULL[r]}, ${HRS[c]}–${HRS[(c+1)%24]}</h3><div class="sub">${unit}, ${period}</div></div><div class="big">${V.fmt(v)}</div><p>Rank <b>${rank}</b> of 168 hours in the week: ${(v/(tot/168)).toFixed(1)}× the average hour, ${(v/tot*100).toFixed(1)}% of the total.</p><p>${FULL[r]}s total ${V.fmt(dy)} (${(dy/tot*100).toFixed(0)}%); the ${HRS[c]} hour totals ${V.fmt(hr)} across the week.</p>${extra?extra(r,c,v):''}<p class="sub">Drag to rotate · tap another bar to compare</p>`}
+ let pk=[0,0];m.forEach((row,r)=>row.forEach((v,c)=>{if(v>m[pk[0]][pk[1]])pk=[r,c]}));
+ V.grid3d(document.getElementById('m3d'),{rows:DOWS,cols:HRS,data:m,colEvery:3,selected:{r:pk[0],c:pk[1]},zoom:.95,onPick:show,tip:(r,c,v)=>`<b>${FULL[r]} ${HRS[c]}</b><br>${V.fmt(v)} ${unit.toLowerCase()}`});show(pk[0],pk[1]);
+ return {wd:[...Array(24)].map((_,h)=>m.slice(0,5).reduce((a,r)=>a+r[h],0)/5),we:[...Array(24)].map((_,h)=>(m[5][h]+m[6][h])/2)}}
+function cmf(base){const box=document.getElementById('cms');const sel=new Set([0]);
+ const draw=()=>{let keep=1;D.cm.forEach((c,i)=>{if(sel.has(i))keep*=1-c[1]/100});const red=1-keep,av=base*red;
+  document.getElementById('cmR').textContent=(red*100).toFixed(0)+'%';document.getElementById('cmA').textContent=av.toFixed(1);document.getElementById('cmT').textContent=(av*10).toFixed(0);
+  box.querySelectorAll('.chip').forEach((b,i)=>b.setAttribute('aria-pressed',sel.has(i)))};
+ box.innerHTML=D.cm.map((c,i)=>`<button class="chip" type="button" title="${c[2]}">${c[0]} · −${c[1]}%</button>`).join('');
+ box.querySelectorAll('.chip').forEach((b,i)=>b.addEventListener('click',()=>{sel.has(i)?sel.delete(i):sel.add(i);draw()}));draw()}
+dow3d(D.m,'Traffic deaths','2019–2026');
+V.bars(document.getElementById('yr'),{labels:D.ys.map(String),series:[{name:'Crashes',values:D.yv,color:i=>i>=8?'#FF5C9A':'#5b9bff',part:i=>i===9}],valueLabels:true});
+V.hbar(document.getElementById('site'),{items:[['In daylight',76,1],['No traffic control',37],['Failure to yield (of known causes)',52,1],['Killed or seriously injured',27]],fmt:v=>v+'%'});
+V.heat(document.getElementById('heat'),{rows:DOWS,cols:HRS,data:D.m,colEvery:3});
+V.hbar(document.getElementById('streets'),{items:D.st});V.hbar(document.getElementById('cor'),{items:D.cor});
+V.donut(document.getElementById('night'),{items:[['Night (6 pm – 6 am)',38,'#7C3AED'],['Day (6 am – 6 pm)',21,'#F59E0B']],centerSub:'pedestrian deaths'});
+cmf(7.5);
+</script>
+</body></html>
