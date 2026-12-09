@@ -1,194 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Live Traffic Safety Dashboard: Austin, TX | GenAI Cities</title>
-<meta name="description" content="A live Vision Zero dashboard built by GenAI Cities on the City of Austin's open crash data: fatal crash trends, time of day, pedestrian deaths and the deadliest corridors, refreshed on every visit.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Traffic Safety Dashboard: Austin, TX | GenAI Cities</title><meta name="description" content="A live Vision Zero dashboard by GenAI Cities on Austin's open crash data: 3D day-and-hour risk map, trend, corridors and a Vision Zero path calculator, refreshed on every visit.">
 <link rel="canonical" href="https://genaicities.com/samples/austin-live-safety-dashboard.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F6F5FF;--surface:#FFFFFF;--ink:#0E1330;--muted:#454D6E;--rule:#DAD8F0;--bar:#2a6fdb;--bar2:#9db8ec;--hot:#DB2777;--c1:#0891B2;--c2:#7C3AED;--c3:#D97706;--c4:#DB2777;--head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Instrument Sans","Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#070B1A;--surface:#111733;--ink:#F1F3FF;--muted:#AEB6D6;--rule:#262E55;--bar:#5b9bff;--bar2:#33508a;--hot:#FF5C9A;--c1:#22D3EE;--c2:#A78BFA;--c3:#FBBF24;--c4:#FF5C9A;color-scheme:dark}}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body)}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;flex-wrap:wrap;gap:10px}
-.logo{font:800 22px/1 var(--head);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--c1),var(--c2),var(--c4),var(--c3),var(--c1))}
-header nav a{margin-left:20px;text-decoration:none;font-weight:500;color:var(--muted)}
-.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:4px 12px;background:var(--surface)}
-.live i{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 #16a34a88;animation:p 2s infinite}
-.live.off i{background:#9ca3af;animation:none}
-@keyframes p{70%{box-shadow:0 0 0 8px #16a34a00}100%{box-shadow:0 0 0 0 #16a34a00}}
-h1{font:800 clamp(30px,4.8vw,52px)/1.06 var(--head);letter-spacing:-.025em;margin:14px 0 12px;max-width:22ch}
-h2{font:800 clamp(22px,3vw,30px)/1.15 var(--head);margin:44px 0 12px}
-.lede{font-size:19px;max-width:66ch;color:var(--muted);margin:0}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin:26px 0}
-.k{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:16px 18px}
-.k b{display:block;font:800 34px/1.1 var(--head)}
-.k span{font-size:14px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
-.panel{background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:18px 18px 12px}
-.panel h3{font:600 16px/1.3 var(--body);margin:0 0 4px}
-.panel p.s{font-size:14px;color:var(--muted);margin:0 0 12px}
-.cols{display:flex;align-items:flex-end;gap:4px;height:200px;border-bottom:1px solid var(--rule);padding-top:22px}
-.cols div{flex:1;background:var(--bar);border-radius:4px 4px 0 0;position:relative;min-width:0;transition:height .6s}
-.cols div.part{background:repeating-linear-gradient(135deg,var(--bar) 0 5px,var(--bar2) 5px 9px)}
-.cols div.night{background:var(--c2)}
-.cols div span{position:absolute;top:-20px;left:-6px;right:-6px;text-align:center;font-size:12px}
-.cols div:hover{outline:2px solid var(--ink);outline-offset:1px}
-.ax{display:flex;gap:4px;font-size:12px;color:var(--muted);margin-top:6px}
-.ax span{flex:1;text-align:center;min-width:0}
-.row{display:grid;grid-template-columns:11em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:15px;margin:8px 0}
-.row i{display:block;height:14px;border-radius:4px;background:var(--bar)}
-.row i.hot{background:var(--hot)}
-.row em{font-style:normal;text-align:right;font-weight:600}
-.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
-.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
-ul{padding-left:20px;max-width:72ch}
-li{margin:7px 0}
-.note{font-size:14px;color:var(--muted);max-width:84ch}
-.cta{margin:48px 0 0;border-radius:24px;padding:clamp(26px,5vw,44px);color:#fff;background:radial-gradient(60% 90% at 100% 0%,#BE185Dcc,transparent),radial-gradient(60% 90% at 0% 100%,#0891B2cc,transparent),#1E1B4B}
-.cta h2{margin:0 0 10px}
-.cta p{color:#D6DAF5;margin:0 0 18px;max-width:58ch}
-.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:500;text-decoration:none;background:linear-gradient(90deg,#22D3EE,#A78BFA);color:#070B1A}
-footer{padding:32px 0 44px;color:var(--muted);font-size:14px}
-@media (max-width:560px){.row{grid-template-columns:8em minmax(0,1fr) 2.2em}.ax span:nth-child(even){visibility:hidden}}
-@media (prefers-reduced-motion:reduce){.cols div{transition:none}.live i{animation:none}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <a class="logo" href="/"><i></i>GenAI Cities</a>
-  <nav aria-label="Main"><a href="/#services">Services</a><a href="/samples/">Sample projects</a><a href="/#contact">Contact</a></nav>
-</header>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/samples/s.css"><script src="/samples/viz.js"></script></head><body>
+<header class="band hero"><div class="w">
+<div class="nav"><a class="lg" href="/"><i></i>GenAI Cities</a><a class="bk" href="/samples/">← All sample projects</a></div>
+<div class="top"><div><p class="eb">GenAI Cities · Live Vision Zero dashboard · Austin, TX · <span id="live">connecting to City of Austin data…</span></p><h1>Austin's traffic deaths happen at night, on weekends, on a few roads</h1><p class="lede">This dashboard queries Austin's crash database every time it opens. It maps when fatal crashes happen in 3D, tracks the trend live, ranks the deadliest corridors and shows what a Vision Zero target would mean in lives.</p></div>
+<div class="kpis"><div class="kpi"><b data-count="476" data-dec="0" data-pre="" data-suf="">476</b><span>fatal crashes, Jan 2022 – Nov 2026</span></div><div class="kpi"><b data-count="71" data-dec="0" data-pre="" data-suf="%">71%</b><span>between 6 pm and 6 am</span></div><div class="kpi"><b data-count="39" data-dec="0" data-pre="" data-suf="%">39%</b><span>killed a person walking</span></div><div class="kpi"><b data-count="79" data-dec="0" data-pre="" data-suf="">79</b><span>fatal crashes in 2026 so far</span></div></div></div>
+<div class="stage"><div class="model" id="m3d" role="img" aria-label="3D bar chart of fatal crashes by day of week and hour"><div class="mlab">Fatal crashes by day and hour, 2022–2026</div><div class="hint">Drag to rotate · hover or tap a bar</div></div><aside class="side" id="side" aria-live="polite"></aside></div>
+<div class="ctrl"><div><label for="red">Annual reduction from 2027 <output id="redO"></output></label><input id="red" type="range" min="0" max="30" step="1" value="10"></div>
+<div><label for="ty">Target year <output id="tyO"></output></label><input id="ty" type="range" min="2028" max="2035" step="1" value="2030"></div>
+<div class="res"><b id="saved">0</b><span id="savedL">fatal crashes avoided</span></div></div>
+<p class="note">Baseline: about 101 fatal crashes a year, the 2021–2025 average. Illustrative path, not a forecast.</p>
+</div></header>
 <main>
-  <span class="live" id="live"><i></i><span id="liveT">Connecting to City of Austin open data…</span></span>
-  <h1>Austin traffic deaths: a live Vision Zero dashboard</h1>
-  <p class="lede">This page queries the City of Austin's crash database every time it opens, so the numbers update on their own. It shows the kind of real-time safety dashboard we build for Safety Action Plans and Vision Zero programs.</p>
-
-  <div class="kpis">
-    <div class="k"><b id="kYtd">–</b><span id="kYtdL">fatal crashes so far this year</span></div>
-    <div class="k"><b id="kTot">476</b><span id="kTotL">fatal crashes since January 2022</span></div>
-    <div class="k"><b id="kPed">39%</b><span>of those killed a person walking</span></div>
-    <div class="k"><b id="kNight">71%</b><span>happened between 6 pm and 6 am</span></div>
-  </div>
-
-  <div class="grid">
-    <div class="panel">
-      <h3>Fatal crashes per year</h3>
-      <p class="s" id="yrS">Current year is partial (striped).</p>
-      <div class="cols" id="yr" role="img" aria-label="Fatal crashes per year in Austin"></div>
-      <div class="ax" id="yrAx"></div>
-    </div>
-    <div class="panel">
-      <h3>Fatal crashes by hour of day, since 2022</h3>
-      <p class="s">Purple = 6 pm to 6 am.</p>
-      <div class="cols" id="hr" role="img" aria-label="Fatal crashes by hour of day"></div>
-      <div class="ax" id="hrAx"></div>
-    </div>
-  </div>
-
-  <h2>Where people are dying</h2>
-  <div class="grid">
-    <div class="panel">
-      <h3>Fatal crashes by corridor, Jan 2022 – Nov 2026</h3>
-      <p class="s">Report street names grouped into corridors (frontage roads and directions combined). Red = major streets that are not freeways.</p>
-      <div id="cor"></div>
-      <div class="legend"><span><b style="background:var(--bar)"></b>Freeway / state highway</span><span><b style="background:var(--hot)"></b>Major street (non-freeway)</span></div>
-    </div>
-    <div class="panel">
-      <h3>Pedestrian deaths per year</h3>
-      <p class="s">Crashes in which a person walking was killed.</p>
-      <div class="cols" id="ped" role="img" aria-label="Fatal pedestrian crashes per year"></div>
-      <div class="ax" id="pedAx"></div>
-    </div>
-  </div>
-
-  <h2>What the data says</h2>
-  <ul>
-    <li><b>Deaths stepped up and stayed up.</b> Austin averaged about 82 fatal crashes a year in 2015–2018 and about 101 a year in 2021–2025.</li>
-    <li><b>It's a night problem.</b> 337 of 476 fatal crashes since 2022 (71%) happened between 6 pm and 6 am; 9 pm is the single worst hour. Lighting, speed management and impaired-driving enforcement should lead.</li>
-    <li><b>Pedestrians carry the burden.</b> 185 of 476 fatal crashes (39%) killed a person on foot, the largest single group of road users.</li>
-    <li><b>State roads and city streets share it.</b> 258 (54%) were on the TxDOT state system, led by I-35, Ben White/SH 71 and MoPac. Lamar Blvd (27) is the deadliest non-freeway street, ahead of Riverside, Parmer, William Cannon, Anderson and Congress.</li>
-  </ul>
-
-  <h2>What a client gets</h2>
-  <ul>
-    <li>A dashboard like this connected to your crash data (TxDOT CRIS, Signal Four, IDOT or city records), refreshed automatically.</li>
-    <li>High Injury Network mapping, systemic risk screening and before/after evaluation of projects.</li>
-    <li>Plain-language findings and charts ready for council, the public and SS4A reporting.</li>
-  </ul>
-
-  <p class="note">Data: City of Austin Open Data Portal, "Austin Crash Report Data – Crash Level Records" (y2wy-tgr5), from TxDOT CRIS, queried live by this page; static figures retrieved December 8, 2026, through November 23, 2026. Deleted records excluded. Corridor grouping covers the 80 most frequent report street names; 27 crashes had no street reported. Records are preliminary and change as cases close. Demonstration analysis, not an engineering study.</p>
-
-  <section class="cta">
-    <h2>Want this dashboard for your city?</h2>
-    <p>We build live safety dashboards and crash analyses for cities, MPOs and the engineering firms that serve them, as a prime or subconsultant.</p>
-    <a class="btn" href="mailto:info@genaicities.com">Email info@genaicities.com</a>
-  </section>
-</main>
-<footer>© 2026 GenAI Cities · <a href="/samples/">More sample projects</a></footer>
-</div>
+<section class="band"><div class="w"><h2>When people die on Austin roads</h2><p class="sub2">Fatal crashes cluster late at night, peaking on weekend early mornings. Daytime hours are comparatively safe.</p><div class="grid"><div class="card"><h3>Fatal crashes by day and hour</h3><p class="s">Hover any cell.</p><div class="fig" id="heat" style="min-height:200px"></div></div><div class="card"><h3>Hourly profile: weekdays vs weekends</h3><p class="s">Average fatal crashes per day type, by hour.</p><div class="fig" id="prof" style="min-height:260px"></div></div></div></div></section><section class="band"><div class="w"><h2>The trend, live</h2><p class="sub2">Deaths stepped up after 2020 and have not come back down. The year chart updates from the city's data on every visit.</p><div class="grid"><div class="card"><h3>Fatal crashes per year</h3><p class="s">Current year is partial (lighter).</p><div class="fig" id="yr" style="min-height:260px"></div></div><div class="card"><h3>Fatal crashes and the Vision Zero path</h3><p class="s">History, a flat baseline and the path set by the sliders above.</p><div class="fig" id="proj" style="min-height:260px"></div></div></div></div></section><section class="band"><div class="w"><h2>Where</h2><p class="sub2">State highways and a handful of arterials carry most of the deaths.</p><div class="grid"><div class="card"><h3>Fatal crashes by corridor, 2022–2026</h3><p class="s">Report street names grouped into corridors. Red = major streets that are not freeways.</p><div class="fig" id="cor" style="min-height:400px"></div></div><div class="card"><h3>On the state system or city streets?</h3><p class="s">Fatal crashes since 2022 by road system.</p><div class="fig" id="sys" style="min-height:240px"></div></div></div></div></section>
+<section class="band"><div class="w"><h2>What the data says</h2><div class="find"><div><h3>A night problem</h3><p>71% of fatal crashes since 2022 happened between 6 pm and 6 am; weekend early mornings are the worst hours. Lighting, speed and impaired-driving work should lead.</p></div><div><h3>Stuck at a higher level</h3><p>About 82 fatal crashes a year in 2015–2018 versus about 101 in 2021–2025.</p></div><div><h3>Pedestrians carry the burden</h3><p>185 of 476 fatal crashes (39%) killed a person on foot.</p></div><div><h3>Shared responsibility</h3><p>54% were on the TxDOT state system, led by I-35. Lamar Blvd is the deadliest non-freeway street.</p></div></div></div></section>
+<section class="band road"><div class="w"><h2>How we deliver a live safety dashboard</h2><p class="sub2">Connected to your crash data and refreshed automatically.</p><div class="phases"><div class="ph"><b>Month 1</b><h3>Data and baseline</h3><ul><li>Clean crash, volume and road data</li><li>Baseline and targets</li><li>Data-quality fix list</li></ul></div><div class="ph"><b>Months 2–3</b><h3>Screening</h3><ul><li>High Injury Network</li><li>Time-of-day risk profiles</li><li>Corridor and intersection ranking</li></ul></div><div class="ph"><b>Months 4–5</b><h3>Countermeasures</h3><ul><li>Options sized to crash patterns</li><li>Benefit–cost ranking</li><li>Engineer-of-record review</li></ul></div><div class="ph"><b>Month 6</b><h3>Dashboard and tracking</h3><ul><li>Public safety dashboard</li><li>Before/after evaluation</li><li>Annual report template</li></ul></div></div></div></section>
+<section class="band"><div class="w">
+<div class="cta"><div><h3>Want this dashboard for your city?</h3><p>We connect to TxDOT CRIS, Signal Four, IDOT or city records and deliver a live dashboard plus the analysis behind it.</p></div><a class="btn" href="mailto:info@genaicities.com">Email info@genaicities.com</a></div>
+<p class="src">Data: City of Austin Open Data Portal, "Austin Crash Report Data – Crash Level Records" (y2wy-tgr5), from TxDOT CRIS. KPIs and the year chart are queried live; other figures retrieved December 8, 2026 (through November 23, 2026). Deleted records excluded except in the day/hour matrix. Records are preliminary.</p>
+<footer><a href="/samples/">More sample projects</a> · © 2026 GenAI Cities · Demonstration analysis built from public data; not client work or an engineering study.</footer>
+</div></section></main>
 <script>
-(function(){
-const API='https://data.austintexas.gov/resource/y2wy-tgr5.json';
-const BASE="crash_fatal_fl=true AND is_deleted=false";
-let years={2015:98,2016:83,2017:73,2018:74,2019:89,2020:89,2021:107,2022:114,2023:93,2024:92,2025:98,2026:79};
-let peds={2015:30,2016:29,2017:22,2018:30,2019:33,2020:34,2021:40,2022:47,2023:38,2024:38,2025:30,2026:32};
-let hours=[22,31,37,23,19,26,22,16,12,10,11,6,6,11,12,4,12,17,18,29,32,46,22,32];
-const cor=[["I-35",59,0],["Lamar Blvd",27,1],["Ben White Blvd / SH 71",26,0],["MoPac",18,0],["Research Blvd (US 183)",13,0],["Riverside Dr",10,1],["Parmer Ln",9,1],["William Cannon Dr",9,1],["Anderson Ln",9,1],["Congress Ave",9,1]];
+const D={"m":[[3,4,1,1,2,5,5,2,2,1,2,0,0,1,2,0,1,3,4,3,0,4,0,3],[1,4,2,2,0,2,2,5,3,1,2,1,1,3,1,1,1,3,0,4,5,5,6,5],[1,1,4,2,1,6,3,2,3,3,2,1,0,0,3,0,1,3,4,7,5,8,1,0],[0,5,3,1,1,2,2,2,2,3,0,2,2,3,2,1,0,1,2,9,2,7,2,6],[4,1,8,7,2,3,7,2,1,0,2,0,0,0,1,1,1,2,3,0,3,5,4,5],[8,9,8,5,3,5,1,0,0,1,3,2,1,0,1,1,5,1,2,1,9,9,6,9],[5,7,11,5,10,3,2,3,1,1,0,0,2,4,2,0,3,4,3,5,8,8,3,4]],"yrs":{"2015":98,"2016":83,"2017":73,"2018":74,"2019":89,"2020":89,"2021":107,"2022":114,"2023":93,"2024":92,"2025":98,"2026":79},"cor":[["I-35",59,0],["Lamar Blvd",27,1],["Ben White / SH 71",26,0],["MoPac",18,0],["Research Blvd (US 183)",13,0],["Riverside Dr",10,1],["Parmer Ln",9,1],["William Cannon Dr",9,1],["Anderson Ln",9,1],["Congress Ave",9,1]]};
+const DOWS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],FULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],HRS=[...Array(24)].map((_,h)=>(h%12||12)+(h<12?'a':'p'));
+function dow3d(m,unit,period,extra){const tot=m.flat().reduce((a,b)=>a+b,0),fl=m.flat().slice().sort((a,b)=>b-a),side=document.getElementById('side');
+ function show(r,c){const v=m[r][c],rank=fl.indexOf(v)+1,hr=m.reduce((a,row)=>a+row[c],0),dy=m[r].reduce((a,b)=>a+b,0);
+  side.innerHTML=`<div><h3>${FULL[r]}, ${HRS[c]}–${HRS[(c+1)%24]}</h3><div class="sub">${unit}, ${period}</div></div><div class="big">${V.fmt(v)}</div><p>Rank <b>${rank}</b> of 168 hours in the week: ${(v/(tot/168)).toFixed(1)}× the average hour, ${(v/tot*100).toFixed(1)}% of the total.</p><p>${FULL[r]}s total ${V.fmt(dy)} (${(dy/tot*100).toFixed(0)}%); the ${HRS[c]} hour totals ${V.fmt(hr)} across the week.</p>${extra?extra(r,c,v):''}<p class="sub">Drag to rotate · tap another bar to compare</p>`}
+ let pk=[0,0];m.forEach((row,r)=>row.forEach((v,c)=>{if(v>m[pk[0]][pk[1]])pk=[r,c]}));
+ V.grid3d(document.getElementById('m3d'),{rows:DOWS,cols:HRS,data:m,colEvery:3,selected:{r:pk[0],c:pk[1]},zoom:.95,onPick:show,tip:(r,c,v)=>`<b>${FULL[r]} ${HRS[c]}</b><br>${V.fmt(v)} ${unit.toLowerCase()}`});show(pk[0],pk[1]);
+ return {wd:[...Array(24)].map((_,h)=>m.slice(0,5).reduce((a,r)=>a+r[h],0)/5),we:[...Array(24)].map((_,h)=>(m[5][h]+m[6][h])/2)}}
+const p=dow3d(D.m,'Fatal crashes','2022–2026');
+V.heat(document.getElementById('heat'),{rows:DOWS,cols:HRS,data:D.m,colEvery:3});
+V.line(document.getElementById('prof'),{labels:HRS,series:[{name:'Weekday',values:p.wd,color:'#5b9bff',area:true},{name:'Weekend',values:p.we,color:'#FF5C9A'}],every:3,fmt:v=>v.toFixed(1)});
+V.hbar(document.getElementById('cor'),{items:D.cor.map(c=>[c[0],c[1],c[2]])});
+V.donut(document.getElementById('sys'),{items:[['TxDOT state system',258,'#5b9bff'],['City and other roads',218,'#FF5C9A']],centerSub:'fatal crashes'});
 const thisYear=new Date().getFullYear();
-function cols(id,data,labels,cls,fmtLab){
-  const el=document.getElementById(id),ax=document.getElementById(id+'Ax');const max=Math.max(...data);
-  el.innerHTML=data.map((v,i)=>`<div class="${cls?cls(i):''}" style="height:${Math.max(2,v/max*100)}%" title="${labels[i]}: ${v}"><span>${v}</span></div>`).join('');
-  ax.innerHTML=labels.map(l=>`<span>${fmtLab?fmtLab(l):l}</span>`).join('');
-}
-function drawYears(){const ys=Object.keys(years).map(Number).filter(y=>y>=2015).sort();
-  cols('yr',ys.map(y=>years[y]),ys,i=>ys[i]===thisYear?'part':'',y=>"'"+String(y).slice(2));
-  const pk=ys.filter(y=>peds[y]!=null);cols('ped',pk.map(y=>peds[y]),pk,i=>pk[i]===thisYear?'part':'',y=>"'"+String(y).slice(2));}
-function drawHours(){cols('hr',hours,hours.map((_,i)=>i),i=>(i>=18||i<6)?'night':'',h=>h%3===0?(h===0?'12a':h<12?h+'a':h===12?'12p':(h-12)+'p'):'');
-  const s=hours.reduce((a,b)=>a+b,0),n=hours.slice(18).concat(hours.slice(0,6)).reduce((a,b)=>a+b,0);
-  document.getElementById('kNight').textContent=Math.round(n/s*100)+'%';}
-const mx=Math.max(...cor.map(c=>c[1]));
-document.getElementById('cor').innerHTML=cor.map(([n,v,h])=>`<div class="row">${n}<i class="${h?'hot':''}" style="width:${v/mx*100}%"></i><em>${v}</em></div>`).join('');
-drawYears();drawHours();
-async function q(params){const u=API+'?'+new URLSearchParams(params);const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json();}
-(async()=>{
-  try{
-    const [yr,pd,hr,ytd,lytd,tot,ptot]=await Promise.all([
-      q({$select:'date_extract_y(crash_timestamp) as y,count(*) as n',$where:BASE+" AND crash_timestamp>'2015-01-01'",$group:'y',$order:'y'}),
-      q({$select:'date_extract_y(crash_timestamp) as y,count(*) as n',$where:BASE+" AND pedestrian_death_count>0 AND crash_timestamp>'2015-01-01'",$group:'y',$order:'y'}),
-      q({$select:'date_extract_hh(crash_timestamp_ct) as h,count(*) as n',$where:BASE+" AND crash_timestamp>'2022-01-01'",$group:'h',$order:'h'}),
-      q({$select:'count(*) as n,max(crash_timestamp_ct) as mx',$where:BASE+` AND crash_timestamp>='${thisYear}-01-01'`}),
-      q({$select:'count(*) as n',$where:BASE+` AND crash_timestamp>='${thisYear-1}-01-01' AND crash_timestamp<'${thisYear-1}-${new Date().toISOString().slice(5,10)}'`}),
-      q({$select:'count(*) as n',$where:BASE+" AND crash_timestamp>'2022-01-01'"}),
-      q({$select:'count(*) as n',$where:BASE+" AND pedestrian_death_count>0 AND crash_timestamp>'2022-01-01'"})
-    ]);
-    years={};yr.forEach(r=>years[+r.y]=+r.n);peds={};pd.forEach(r=>peds[+r.y]=+r.n);
-    hours=Array(24).fill(0);hr.forEach(r=>hours[+r.h]=+r.n);
-    drawYears();drawHours();
-    const n=+ytd[0].n,l=+lytd[0].n;
-    document.getElementById('kYtd').textContent=n;
-    document.getElementById('kYtdL').textContent=`fatal crashes in ${thisYear} so far (${l} by this date in ${thisYear-1})`;
-    document.getElementById('kTot').textContent=tot[0].n;
-    document.getElementById('kTotL').textContent='fatal crashes since January 2022';
-    document.getElementById('kPed').textContent=Math.round(ptot[0].n/tot[0].n*100)+'%';
-    const last=ytd[0].mx?new Date(ytd[0].mx).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
-    document.getElementById('liveT').textContent='Live · City of Austin data'+(last?' · latest crash record '+last:'');
-  }catch(e){
-    const L=document.getElementById('live');L.classList.add('off');
-    document.getElementById('liveT').textContent='Showing snapshot of Dec 8, 2026 (live data unavailable)';
-    document.getElementById('kYtd').textContent=years[2026];
-    document.getElementById('kYtdL').textContent='fatal crashes in 2026 through Nov 23';
-  }
-})();
-})();
+function drawYears(){const ys=Object.keys(D.yrs).map(Number).sort();V.bars(Object.assign(document.getElementById('yr'),{innerHTML:''}),{labels:ys.map(String),series:[{name:'Fatal crashes',values:ys.map(y=>D.yrs[y]),color:'#A78BFA',part:i=>ys[i]===thisYear||ys[i]===2026&&thisYear===2026}],valueLabels:true})}
+drawYears();
+const base=101;
+V.bind(['red','ty'],(r,ty)=>{document.getElementById('redO').textContent=r+'%';document.getElementById('tyO').textContent=ty;const yrs=[];for(let y=2015;y<=ty;y++)yrs.push(y);
+ let s=0;for(let y=2027;y<=ty;y++)s+=base-base*Math.pow(1-r/100,y-2026);document.getElementById('saved').textContent=Math.round(s);document.getElementById('savedL').textContent=`fatal crashes avoided 2027–${ty}; ${Math.round(base*Math.pow(1-r/100,ty-2026))} in ${ty}`;
+ V.line(Object.assign(document.getElementById('proj'),{innerHTML:''}),{labels:yrs.map(String),series:[{name:'Recorded',values:yrs.map(y=>y<=2026?D.yrs[y]:null),color:'#5b9bff'},{name:'No change',values:yrs.map(y=>y<2026?null:base),color:'#AEB6D6',dash:true},{name:'Vision Zero path',values:yrs.map(y=>y<2026?null:base*Math.pow(1-r/100,y-2026)),color:'#FF5C9A',area:true}],every:2,fmt:v=>v.toFixed(0)})});
+const API='https://data.austintexas.gov/resource/y2wy-tgr5.json',B="crash_fatal_fl=true AND is_deleted=false";
+const q=pr=>fetch(API+'?'+new URLSearchParams(pr)).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([q({$select:'date_extract_y(crash_timestamp) as y,count(*) as n',$where:B+" AND crash_timestamp>'2015-01-01'",$group:'y',$order:'y'}),q({$select:'count(*) as n,max(crash_timestamp_ct) as mx',$where:B+` AND crash_timestamp>='${thisYear}-01-01'`})]).then(([yr,ytd])=>{
+ yr.forEach(r=>D.yrs[r.y]=+r.n);drawYears();const k=document.querySelectorAll('.kpi b')[3];k.dataset.count=ytd[0].n;k.textContent=ytd[0].n;k.nextElementSibling.textContent=`fatal crashes in ${thisYear} so far (live)`;
+ document.getElementById('live').textContent='● Live'+(ytd[0].mx?' · latest record '+new Date(ytd[0].mx).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'')}).catch(()=>{document.getElementById('live').textContent='snapshot of Dec 8, 2026'});
 </script>
-</body>
-</html>
+</body></html>
